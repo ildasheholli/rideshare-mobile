@@ -12,6 +12,12 @@ function eshteIDUdhetimi(id: unknown): id is string {
   return typeof id === "string" && /^[\w-]{1,80}$/.test(id);
 }
 
+function eshteIDPozitivBigint(id: unknown): id is string {
+  if (typeof id !== "string" || !/^[1-9]\d{0,18}$/.test(id)) return false;
+  const maxBigint = "9223372036854775807";
+  return id.length < maxBigint.length || id <= maxBigint;
+}
+
 function rifreskoFaqet(id: string) {
   revalidatePath("/");
   revalidatePath(`/udhetimi/${id}`);
@@ -80,8 +86,8 @@ export async function dergoKerkesen(udhetimId: string): Promise<VeprimiResult> {
 }
 
 export async function pranoKerkesen(kerkesaId: string): Promise<VeprimiResult> {
-  if (typeof kerkesaId !== "string" || !/^[1-9]\d{0,18}$/.test(kerkesaId)) {
-    return { ok: false, message: "Kërkesa nuk u gjet." };
+  if (!eshteIDPozitivBigint(kerkesaId)) {
+    return { ok: false, message: "ID-ja e kërkesës nuk është e vlefshme." };
   }
 
   let profil;
