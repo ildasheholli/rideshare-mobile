@@ -125,6 +125,37 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--coral); outline
 .live-request-list { display: grid; width: 100%; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .live-request-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px; border: 1px solid var(--line); background: white; font-size: 13px; }
 .live-action-message { color: var(--green); }
+.notification-center { position: fixed; right: 18px; bottom: 18px; z-index: 20; display: grid; justify-items: end; gap: 10px; }
+.notification-toggle { position: relative; display: grid; width: 52px; height: 52px; place-items: center; border: 0; border-radius: 50%; background: var(--green); color: white; font: inherit; font-size: 28px; box-shadow: 0 5px 20px rgba(23, 42, 37, .22); cursor: pointer; }
+.notification-toggle:hover { background: #174232; }
+.notification-count { position: absolute; top: -4px; right: -4px; display: grid; min-width: 21px; height: 21px; place-items: center; padding: 0 5px; border: 2px solid var(--paper); border-radius: 999px; background: var(--coral); color: white; font-size: 10px; font-weight: 800; }
+.notification-panel { display: grid; width: min(390px, calc(100vw - 32px)); max-height: min(70vh, 560px); gap: 12px; overflow: auto; padding: 16px; border: 1px solid var(--line); background: #fff; box-shadow: 0 8px 30px rgba(23, 42, 37, .18); }
+.notification-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.notification-heading h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 22px; font-weight: 400; }
+.notification-heading span, .notification-state { color: var(--muted); font-size: 11px; }
+.notification-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.notification-item { display: grid; gap: 5px; padding: 12px; border: 1px solid var(--line); color: var(--ink); font-size: 11px; line-height: 1.5; text-decoration: none; }
+.notification-item:hover { border-color: #a8b7ac; background: #f7f9f3; }
+.notification-item-unread { border-left: 3px solid var(--coral); }
+.notification-item-status { color: var(--muted); font-size: 9px; font-weight: 750; letter-spacing: .08em; }
+.notification-item strong { font-size: 13px; }
+.notification-state, .notification-error { margin: 0; line-height: 1.6; }
+.notification-error, .notification-read-error p { color: #8b3d2c; font-size: 12px; }
+.notification-toast { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px; width: min(390px, calc(100vw - 32px)); padding: 12px 14px; border: 1px solid #b6ca9f; background: #f3f8e6; box-shadow: 0 5px 20px rgba(23, 42, 37, .14); font-size: 12px; }
+.notification-toast a { color: var(--green); font-weight: 750; }
+.notification-toast button { border: 0; background: transparent; color: var(--muted); font-size: 20px; cursor: pointer; }
+.request-detail { display: grid; gap: 14px; }
+.request-detail h1, .request-detail > p { margin: 0; }
+.request-detail-route { color: var(--muted); font-size: 14px; }
+.request-detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--line); }
+.request-detail-grid > div { padding: 14px 10px; border-bottom: 1px solid var(--line); }
+.request-detail-grid > div:nth-child(odd) { border-right: 1px solid var(--line); }
+.request-detail-grid dt { margin-bottom: 6px; color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+.request-detail-grid dd { margin: 0; font-size: 14px; font-weight: 700; }
+.notification-read-state, .notification-read-error { margin: 0; }
+.notification-read-state { color: var(--green); font-size: 12px; }
+.notification-read-error { display: grid; justify-items: start; gap: 8px; }
+.notification-read-error p { margin: 0; }
 .live-request-page { display: grid; gap: 10px; }
 .live-request-page h1, .live-request-page > p { margin: 0; }
 .meeting-picker { display: grid; gap: 10px; margin-top: 20px; padding: 18px 16px 4px; border-top: 1px solid var(--line); }
@@ -205,6 +236,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--coral); outline
   .detail-item { min-height: 78px; padding: 13px 10px; }
   .live-trip { padding: 12px; }
   .live-request-list li { align-items: flex-start; flex-direction: column; }
+  .notification-center { right: 12px; bottom: 12px; }
+  .notification-panel { padding: 12px; }
+  .request-detail-grid > div { padding: 12px 8px; }
   .meeting-picker { padding-right: 10px; padding-left: 10px; }
 }
 
